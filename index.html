@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Smash Burger Berlin | Bestellung</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="container nav-flex">
+        <a href="#" class="logo">🍔 SMASH BERLIN</a>
+        <div class="nav-links">
+            <a href="#burger">Burger</a>
+            <a href="#sauces">Saucen</a>
+            <a href="#kontakt">Kontakt</a>
+        </div>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="container">
+        <h1>Handgemachte Smash-Burger<br>Mitte · Berlin</h1>
+        <p>100% Rind, frische Brötchen, eigene Saucen. Lieferung oder Abholung.</p>
+        <button class="btn" id="openOrderBtn">Jetzt bestellen</button>
+    </div>
+</section>
+
+<section id="burger">
+    <div class="container">
+        <h2 class="section-title">Unsere Signature Burger</h2>
+        <div class="section-sub">mit knusprigem Rand & hausgemachtem Brioche-Bun</div>
+        <div class="menu-grid">
+            <div class="burger-card" data-burger="Classic Cheeseburger" data-price="11.90" data-desc="Rindfleisch, Cheddar, Gewürzgurken, Zwiebeln, Smash-Sauce">
+                <img class="card-img" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&h=400&fit=crop" alt="Cheeseburger">
+                <div class="card-content">
+                    <div class="card-title">Classic Cheeseburger</div>
+                    <div class="card-desc">Rindfleisch, Cheddar, Gewürzgurken, Zwiebeln, Smash-Sauce</div>
+                    <div class="price-euro">11,90 €</div>
+                </div>
+            </div>
+            <div class="burger-card" data-burger="Double Smash" data-price="15.90" data-desc="2x Rindfleisch, doppelter Cheddar, karamellisierte Zwiebeln">
+                <img class="card-img" src="https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?w=600&h=400&fit=crop" alt="Double Smash">
+                <div class="card-content">
+                    <div class="card-title">Double Smash</div>
+                    <div class="card-desc">2x Rindfleisch, doppelter Cheddar, karamellisierte Zwiebeln</div>
+                    <div class="price-euro">15,90 €</div>
+                </div>
+            </div>
+            <div class="burger-card" data-burger="BBQ Bacon" data-price="14.90" data-desc="knuspriger Bacon, BBQ-Sauce, Cheddar, Röstzwiebeln">
+                <img class="card-img" src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=600&h=400&fit=crop" alt="BBQ Bacon">
+                <div class="card-content">
+                    <div class="card-title">BBQ Bacon</div>
+                    <div class="card-desc">knuspriger Bacon, BBQ-Sauce, Cheddar, Röstzwiebeln</div>
+                    <div class="price-euro">14,90 €</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== ИСПРАВЛЕННАЯ СЕКЦИЯ СОУСОВ - БЕЗ ДУБЛЕЙ ========== -->
+<section id="sauces" class="sauces-section">
+    <div class="container">
+        <h2 class="section-title">Unsere Saucen</h2>
+        <div class="section-sub">hausgemacht · zum Dippen & für Burger</div>
+        <div class="sauces-grid">
+            <div class="sauce-item" data-sauce="Knoblauch-Mayo">🧄 Knoblauch-Mayo</div>
+            <div class="sauce-item" data-sauce="Smash Sauce">🔥 Smash Sauce</div>
+            <div class="sauce-item" data-sauce="Käse-Sauce">🧀 Käse-Sauce</div>
+            <div class="sauce-item" data-sauce="Honig-Senf">🍯 Honig-Senf</div>
+        </div>
+    </div>
+</section>
+
+<section id="kontakt">
+    <div class="container">
+        <h2 class="section-title">Lust auf einen Burger?</h2>
+        <div class="section-sub">Bestell direkt online oder komm vorbei</div>
+        <div class="contact-card">
+            <p class="contact-phone">📞 <a href="tel:+4915782028548">+49 1578 2028548</a></p>
+            <p class="contact-address">🍔 Oranienstraße 88, 10969 Berlin</p>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container">
+        <p>🍔 Website erstellt von <strong>Nikita Pykhtin (15) aus Würzburg</strong></p>
+        <p class="footer-contact">📧 <a href="mailto:nikitalay67@gmail.com">nikitalay67@gmail.com</a> • 🎮 <a href="http://my-game-hub-layout.vercel.app" target="_blank">Mein Portfolio</a></p>
+    </div>
+</footer>
+
+<div id="orderModal" class="modal">
+    <div class="modal-content">
+        <button class="close-modal" id="closeModalBtn">&times;</button>
+        <h3>🍔 Deine Bestellung</h3>
+        <form id="orderForm">
+            <div class="row-2">
+                <div class="form-group"><input type="text" placeholder="Vorname" id="vorname" required></div>
+                <div class="form-group"><input type="text" placeholder="Nachname" id="nachname" required></div>
+            </div>
+            <div class="form-group"><input type="text" placeholder="Straße" id="strasse" required></div>
+            <div class="row-2">
+                <div class="form-group"><input type="text" placeholder="Hausnummer" id="hausnummer" required></div>
+                <div class="form-group"><input type="text" placeholder="PLZ / Ort" id="plz" required></div>
+            </div>
+            <div class="form-group"><input type="tel" placeholder="Telefon" id="telefon" required></div>
+            
+            <div class="menu-selector">
+                <h4>📋 Wähle deine Burger:</h4>
+                <div class="menu-item-check">
+                    <label for="burger1">🍔 Classic Cheeseburger</label>
+                    <span class="item-price">11,90 €</span>
+                    <input type="checkbox" id="burger1" data-price="11.90">
+                </div>
+                <div class="menu-item-check">
+                    <label for="burger2">🍔 Double Smash</label>
+                    <span class="item-price">15,90 €</span>
+                    <input type="checkbox" id="burger2" data-price="15.90">
+                </div>
+                <div class="menu-item-check">
+                    <label for="burger3">🍔 BBQ Bacon</label>
+                    <span class="item-price">14,90 €</span>
+                    <input type="checkbox" id="burger3" data-price="14.90">
+                </div>
+            </div>
+
+            <div class="menu-selector">
+                <h4>🥫 Saucen (optional):</h4>
+                <div class="menu-item-check">
+                    <label for="sauce1">🧄 Knoblauch-Mayo</label>
+                    <span class="item-price">0,00 €</span>
+                    <input type="checkbox" id="sauce1">
+                </div>
+                <div class="menu-item-check">
+                    <label for="sauce2">🔥 Smash Sauce</label>
+                    <span class="item-price">0,00 €</span>
+                    <input type="checkbox" id="sauce2">
+                </div>
+                <div class="menu-item-check">
+                    <label for="sauce3">🧀 Käse-Sauce</label>
+                    <span class="item-price">0,00 €</span>
+                    <input type="checkbox" id="sauce3">
+                </div>
+            </div>
+
+            <div class="total-row">
+                <span>💰 Gesamtbetrag:</span>
+                <span id="totalAmount">0,00 €</span>
+            </div>
+
+            <div class="form-group"><textarea rows="2" placeholder="Weitere Wünsche / Adresshinweise" id="wishes"></textarea></div>
+            <button type="submit" class="submit-btn">📦 Bestellung aufgeben</button>
+        </form>
+    </div>
+</div>
+
+<script src="javascript.js"></script>
+</body>
+</html>
